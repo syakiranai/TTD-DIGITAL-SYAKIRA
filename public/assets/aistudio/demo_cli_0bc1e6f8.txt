@@ -1,0 +1,16 @@
+$ python rsapss.py keygen --bits 2048 --out kunci   (kunci sudah dibuat sebelumnya; kunci publik di bawah)
+Kunci publik : kunci_public.pem   (boleh dibagikan)
+Sidik jari kunci publik (SHA-256):
+  98:12:A2:DF:B9:AC:48:AF:96:98:E5:3C:5C:35:B8:E6:4B:A7:C9:DD:20:26:DE:50:63:03:26:C2:F2:02:19:C7
+
+$ python rsapss.py verify --pub kunci_public.pem --in CV_SYAKIRA_NAILA.pdf --sig CV_SYAKIRA_NAILA.pdf.sig
+Dokumen        : CV_SYAKIRA_NAILA.pdf
+Sidik jari kunci publik: 98:12:A2:DF:B9:AC:48:AF:96:98:E5:3C:5C:35:B8:E6:4B:A7:C9:DD:20:26:DE:50:63:03:26:C2:F2:02:19:C7
+HASIL: VALID - dokumen asli dan tanda tangan cocok.
+exit=0
+
+$ (uji ubah dokumen: tambah 1 spasi di akhir CV)
+Dokumen        : /tmp/CV_ubah.pdf
+Sidik jari kunci publik: 98:12:A2:DF:B9:AC:48:AF:96:98:E5:3C:5C:35:B8:E6:4B:A7:C9:DD:20:26:DE:50:63:03:26:C2:F2:02:19:C7
+HASIL: TIDAK VALID - dokumen berubah, tanda tangan rusak, atau kunci salah.
+exit=1

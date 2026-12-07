@@ -1,0 +1,264 @@
+{
+  "lingkungan": {
+    "python": "3.15.2",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "ukuran_cv_byte": 193678,
+    "sha256_cv": "f498a4aecfa89c7390431e1577ddd78768cdcf5da2710bde5783c5915ec69fd8",
+    "bit_kunci_utama": 2048
+  },
+  "E1": {
+    "valid": true,
+    "ukuran_tanda_tangan_byte": 256,
+    "em_len": 256,
+    "bagian_EM": {
+      "maskedDB_byte": 223,
+      "H_byte": 32,
+      "trailer_hex": "bc",
+      "maskedDB_awal_hex": "3919acc876b5d8b8",
+      "H_hex": "ddcf0b2b5f426ed7c40dc9b6823c604c943ea4aff36eaedf97f2c8665ede4fe8"
+    },
+    "tanda_tangan_base64_awal": "M66KJ0FB8XOCA+sB8goChxQt4GlmD9gYl/McI2F+NyDMv9ic"
+  },
+  "E2": {
+    "percobaan_flip_1bit": 200,
+    "ditolak": 200,
+    "kasus_lain_ditolak": {
+      "tambah 1 byte spasi di akhir": true,
+      "hapus 1 byte terakhir": true,
+      "ubah 1 byte di awal (header %PDF)": true,
+      "dokumen kosong": true
+    }
+  },
+  "E3": {
+    "percobaan": 200,
+    "ditolak": 200,
+    "kasus_lain_ditolak": {
+      "dipotong 1 byte": true,
+      "ditambah 1 byte": true,
+      "semua nol": true,
+      "semua 0xFF (>= n)": true
+    }
+  },
+  "E4": {
+    "kunci publik orang lain": false,
+    "hash salah (SHA-512, bukan SHA-256)": false,
+    "hash salah (SHA3-256, bukan SHA-256)": false,
+    "panjang salt salah (20, bukan 32)": false,
+    "parameter benar (kontrol)": true
+  },
+  "E5": {
+    "pss_salt32_unik_dari_20": 20,
+    "pss_salt32_semua_valid": true,
+    "pss_salt0_unik_dari_20": 1,
+    "pkcs1v15_unik_dari_20": 1
+  },
+  "E6": {
+    "pustaka": {
+      "sha256": {
+        "kita_tanda_tangan__pustaka_verifikasi": true,
+        "pustaka_tanda_tangan__kita_verifikasi": true
+      },
+      "sha384": {
+        "kita_tanda_tangan__pustaka_verifikasi": true,
+        "pustaka_tanda_tangan__kita_verifikasi": true
+      },
+      "sha512": {
+        "kita_tanda_tangan__pustaka_verifikasi": true,
+        "pustaka_tanda_tangan__kita_verifikasi": true
+      },
+      "sha3_256": {
+        "kita_tanda_tangan__pustaka_verifikasi": true,
+        "pustaka_tanda_tangan__kita_verifikasi": true
+      },
+      "sha3_512": {
+        "kita_tanda_tangan__pustaka_verifikasi": true,
+        "pustaka_tanda_tangan__kita_verifikasi": true
+      }
+    },
+    "openssl": null
+  },
+  "E7": [
+    {
+      "bit": 1024,
+      "keygen_ms_rata2": 81.933,
+      "keygen_ms_min": 48.745,
+      "keygen_ms_maks": 101.2,
+      "keygen_runs": 10,
+      "sign_ms": 1.259,
+      "sign_sd_ms": 0.223,
+      "verify_ms": 0.169,
+      "verify_sd_ms": 0.058,
+      "rasio_sign_per_verify": 7.5,
+      "ukuran_tanda_tangan_byte": 128,
+      "pustaka_sign_ms": 0.205,
+      "pustaka_verify_ms": 0.117
+    },
+    {
+      "bit": 2048,
+      "keygen_ms_rata2": 649.961,
+      "keygen_ms_min": 461.958,
+      "keygen_ms_maks": 859.352,
+      "keygen_runs": 6,
+      "sign_ms": 6.145,
+      "sign_sd_ms": 0.252,
+      "verify_ms": 0.268,
+      "verify_sd_ms": 0.038,
+      "rasio_sign_per_verify": 22.9,
+      "ukuran_tanda_tangan_byte": 256,
+      "pustaka_sign_ms": 0.683,
+      "pustaka_verify_ms": 0.128
+    },
+    {
+      "bit": 3072,
+      "keygen_ms_rata2": 1814.038,
+      "keygen_ms_min": 1444.341,
+      "keygen_ms_maks": 2225.722,
+      "keygen_runs": 4,
+      "sign_ms": 18.654,
+      "sign_sd_ms": 0.559,
+      "verify_ms": 0.457,
+      "verify_sd_ms": 0.095,
+      "rasio_sign_per_verify": 40.8,
+      "ukuran_tanda_tangan_byte": 384,
+      "pustaka_sign_ms": 1.85,
+      "pustaka_verify_ms": 0.149
+    },
+    {
+      "bit": 4096,
+      "keygen_ms_rata2": 4601.5,
+      "keygen_ms_min": 3612.418,
+      "keygen_ms_maks": 5909.908,
+      "keygen_runs": 3,
+      "sign_ms": 42.08,
+      "sign_sd_ms": 0.551,
+      "verify_ms": 0.677,
+      "verify_sd_ms": 0.059,
+      "rasio_sign_per_verify": 62.1,
+      "ukuran_tanda_tangan_byte": 512,
+      "pustaka_sign_ms": 3.982,
+      "pustaka_verify_ms": 0.17
+    }
+  ],
+  "E8": [
+    {
+      "hash": "sha256",
+      "digest_byte": 32,
+      "sign_ms": 6.524,
+      "verify_ms": 0.267,
+      "hash_10MB_ms": 5.673,
+      "throughput_MBps": 1762.7
+    },
+    {
+      "hash": "sha384",
+      "digest_byte": 48,
+      "sign_ms": 6.47,
+      "verify_ms": 0.373,
+      "hash_10MB_ms": 11.572,
+      "throughput_MBps": 864.2
+    },
+    {
+      "hash": "sha512",
+      "digest_byte": 64,
+      "sign_ms": 6.439,
+      "verify_ms": 0.378,
+      "hash_10MB_ms": 12.113,
+      "throughput_MBps": 825.5
+    },
+    {
+      "hash": "sha3_256",
+      "digest_byte": 32,
+      "sign_ms": 6.747,
+      "verify_ms": 0.562,
+      "hash_10MB_ms": 20.241,
+      "throughput_MBps": 494.0
+    },
+    {
+      "hash": "sha3_512",
+      "digest_byte": 64,
+      "sign_ms": 7.027,
+      "verify_ms": 0.868,
+      "hash_10MB_ms": 39.279,
+      "throughput_MBps": 254.6
+    }
+  ],
+  "E9": {
+    "baris": [
+      {
+        "salt_byte": 0,
+        "valid": true,
+        "dua_tanda_tangan_sama": true,
+        "sign_ms": 6.474
+      },
+      {
+        "salt_byte": 16,
+        "valid": true,
+        "dua_tanda_tangan_sama": false,
+        "sign_ms": 6.169
+      },
+      {
+        "salt_byte": 32,
+        "valid": true,
+        "dua_tanda_tangan_sama": false,
+        "sign_ms": 6.314
+      },
+      {
+        "salt_byte": 64,
+        "valid": true,
+        "dua_tanda_tangan_sama": false,
+        "sign_ms": 7.325
+      },
+      {
+        "salt_byte": 128,
+        "valid": true,
+        "dua_tanda_tangan_sama": false,
+        "sign_ms": 6.657
+      },
+      {
+        "salt_byte": 222,
+        "valid": true,
+        "dua_tanda_tangan_sama": false,
+        "sign_ms": 6.495
+      }
+    ],
+    "salt_maks": 222,
+    "salt_maks_plus1": "ditolak: Kunci terlalu pendek untuk hash/salt yang dipilih"
+  },
+  "E10": [
+    {
+      "dokumen": "CV (0,19 MB)",
+      "ukuran_MB": 0.18,
+      "total_sign_ms": 7.497,
+      "hash_ms": 0.109,
+      "rsa_ms": 7.389
+    },
+    {
+      "dokumen": "1 MB",
+      "ukuran_MB": 1.0,
+      "total_sign_ms": 7.048,
+      "hash_ms": 0.565,
+      "rsa_ms": 6.483
+    },
+    {
+      "dokumen": "10 MB",
+      "ukuran_MB": 10.0,
+      "total_sign_ms": 11.742,
+      "hash_ms": 5.413,
+      "rsa_ms": 6.33
+    },
+    {
+      "dokumen": "50 MB",
+      "ukuran_MB": 50.0,
+      "total_sign_ms": 33.442,
+      "hash_ms": 27.027,
+      "rsa_ms": 6.415
+    },
+    {
+      "dokumen": "100 MB",
+      "ukuran_MB": 100.0,
+      "total_sign_ms": 60.438,
+      "hash_ms": 53.917,
+      "rsa_ms": 6.521
+    }
+  ]
+}

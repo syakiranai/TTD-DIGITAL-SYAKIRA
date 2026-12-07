@@ -1,0 +1,92 @@
+
+========================================================================
+E1. Uji fungsional: tandatangani lalu verifikasi CV asli
+========================================================================
+Verifikasi CV asli : VALID
+Ukuran tanda tangan: 256 byte; panjang EM: 256 byte (trailer bc)
+
+========================================================================
+E2. Integritas dokumen: CV diubah sedikit -> harus ditolak
+========================================================================
+Ubah 1 bit acak  : 200/200 ditolak
+tambah 1 byte spasi di akhir        : ditolak
+hapus 1 byte terakhir               : ditolak
+ubah 1 byte di awal (header %PDF)   : ditolak
+dokumen kosong                      : ditolak
+
+========================================================================
+E3. Integritas tanda tangan: tanda tangan dirusak -> harus ditolak
+========================================================================
+Ubah 1 bit tanda tangan: 200/200 ditolak
+dipotong 1 byte                     : ditolak
+ditambah 1 byte                     : ditolak
+semua nol                           : ditolak
+semua 0xFF (>= n)                   : ditolak
+
+========================================================================
+E4. Keaslian penanda tangan: kunci publik / parameter salah
+========================================================================
+kunci publik orang lain                 : ditolak
+hash salah (SHA-512, bukan SHA-256)     : ditolak
+hash salah (SHA3-256, bukan SHA-256)    : ditolak
+panjang salt salah (20, bukan 32)       : ditolak
+parameter benar (kontrol)               : VALID
+
+========================================================================
+E5. Sifat probabilistik PSS (salt acak) vs deterministik
+========================================================================
+PSS salt 32 byte : 20/20 tanda tangan berbeda, semua valid = True
+PSS salt 0 byte  : 1/20 tanda tangan berbeda (deterministik)
+PKCS#1 v1.5      : 1/20 tanda tangan berbeda (deterministik)
+
+========================================================================
+E6. Interoperabilitas dengan pustaka standar (cryptography) dan OpenSSL
+========================================================================
+sha256   : kita->pustaka OK | pustaka->kita OK
+sha384   : kita->pustaka OK | pustaka->kita OK
+sha512   : kita->pustaka OK | pustaka->kita OK
+sha3_256 : kita->pustaka OK | pustaka->kita OK
+sha3_512 : kita->pustaka OK | pustaka->kita OK
+
+========================================================================
+E7. Pengaruh ukuran kunci (1024 / 2048 / 3072 / 4096 bit)
+========================================================================
+{'bit': 1024, 'keygen_ms_rata2': 81.933, 'keygen_ms_min': 48.745, 'keygen_ms_maks': 101.2, 'keygen_runs': 10, 'sign_ms': 1.259, 'sign_sd_ms': 0.223, 'verify_ms': 0.169, 'verify_sd_ms': 0.058, 'rasio_sign_per_verify': 7.5, 'ukuran_tanda_tangan_byte': 128, 'pustaka_sign_ms': 0.205, 'pustaka_verify_ms': 0.117}
+{'bit': 2048, 'keygen_ms_rata2': 649.961, 'keygen_ms_min': 461.958, 'keygen_ms_maks': 859.352, 'keygen_runs': 6, 'sign_ms': 6.145, 'sign_sd_ms': 0.252, 'verify_ms': 0.268, 'verify_sd_ms': 0.038, 'rasio_sign_per_verify': 22.9, 'ukuran_tanda_tangan_byte': 256, 'pustaka_sign_ms': 0.683, 'pustaka_verify_ms': 0.128}
+{'bit': 3072, 'keygen_ms_rata2': 1814.038, 'keygen_ms_min': 1444.341, 'keygen_ms_maks': 2225.722, 'keygen_runs': 4, 'sign_ms': 18.654, 'sign_sd_ms': 0.559, 'verify_ms': 0.457, 'verify_sd_ms': 0.095, 'rasio_sign_per_verify': 40.8, 'ukuran_tanda_tangan_byte': 384, 'pustaka_sign_ms': 1.85, 'pustaka_verify_ms': 0.149}
+{'bit': 4096, 'keygen_ms_rata2': 4601.5, 'keygen_ms_min': 3612.418, 'keygen_ms_maks': 5909.908, 'keygen_runs': 3, 'sign_ms': 42.08, 'sign_sd_ms': 0.551, 'verify_ms': 0.677, 'verify_sd_ms': 0.059, 'rasio_sign_per_verify': 62.1, 'ukuran_tanda_tangan_byte': 512, 'pustaka_sign_ms': 3.982, 'pustaka_verify_ms': 0.17}
+
+========================================================================
+E8. Pengaruh fungsi hash (kunci 2048 bit, SHA-2 vs SHA-3)
+========================================================================
+{'hash': 'sha256', 'digest_byte': 32, 'sign_ms': 6.524, 'verify_ms': 0.267, 'hash_10MB_ms': 5.673, 'throughput_MBps': 1762.7}
+{'hash': 'sha384', 'digest_byte': 48, 'sign_ms': 6.47, 'verify_ms': 0.373, 'hash_10MB_ms': 11.572, 'throughput_MBps': 864.2}
+{'hash': 'sha512', 'digest_byte': 64, 'sign_ms': 6.439, 'verify_ms': 0.378, 'hash_10MB_ms': 12.113, 'throughput_MBps': 825.5}
+{'hash': 'sha3_256', 'digest_byte': 32, 'sign_ms': 6.747, 'verify_ms': 0.562, 'hash_10MB_ms': 20.241, 'throughput_MBps': 494.0}
+{'hash': 'sha3_512', 'digest_byte': 64, 'sign_ms': 7.027, 'verify_ms': 0.868, 'hash_10MB_ms': 39.279, 'throughput_MBps': 254.6}
+
+========================================================================
+E9. Pengaruh panjang salt (SHA-256, kunci 2048 bit)
+========================================================================
+{'salt_byte': 0, 'valid': True, 'dua_tanda_tangan_sama': True, 'sign_ms': 6.474}
+{'salt_byte': 16, 'valid': True, 'dua_tanda_tangan_sama': False, 'sign_ms': 6.169}
+{'salt_byte': 32, 'valid': True, 'dua_tanda_tangan_sama': False, 'sign_ms': 6.314}
+{'salt_byte': 64, 'valid': True, 'dua_tanda_tangan_sama': False, 'sign_ms': 7.325}
+{'salt_byte': 128, 'valid': True, 'dua_tanda_tangan_sama': False, 'sign_ms': 6.657}
+{'salt_byte': 222, 'valid': True, 'dua_tanda_tangan_sama': False, 'sign_ms': 6.495}
+salt 223 byte -> ditolak: Kunci terlalu pendek untuk hash/salt yang dipilih
+
+========================================================================
+E10. Pengaruh ukuran dokumen (kunci 2048 bit, SHA-256)
+========================================================================
+{'dokumen': 'CV (0,19 MB)', 'ukuran_MB': 0.18, 'total_sign_ms': 7.497, 'hash_ms': 0.109, 'rsa_ms': 7.389}
+{'dokumen': '1 MB', 'ukuran_MB': 1.0, 'total_sign_ms': 7.048, 'hash_ms': 0.565, 'rsa_ms': 6.483}
+{'dokumen': '10 MB', 'ukuran_MB': 10.0, 'total_sign_ms': 11.742, 'hash_ms': 5.413, 'rsa_ms': 6.33}
+{'dokumen': '50 MB', 'ukuran_MB': 50.0, 'total_sign_ms': 33.442, 'hash_ms': 27.027, 'rsa_ms': 6.415}
+{'dokumen': '100 MB', 'ukuran_MB': 100.0, 'total_sign_ms': 60.438, 'hash_ms': 53.917, 'rsa_ms': 6.521}
+
+========================================================================
+Membuat grafik
+========================================================================
+
+Selesai. Hasil disimpan di folder 'hasil/'.

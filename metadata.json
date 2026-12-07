@@ -1,0 +1,6 @@
+{
+  "name": "VeriSignCV — Verifikasi & Tanda Tangan Digital RSA-PSS",
+  "description": "Platform verifikasi keaslian dokumen CV, penandatanganan digital RSA-PSS (RFC 8017), dan simulasi uji integritas kriptografi real-time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
